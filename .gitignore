@@ -1,0 +1,21 @@
+# AWS credentials
+.aws/
+credentials
+*.pem
+*.key
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Local deployment state
+*.local.json
