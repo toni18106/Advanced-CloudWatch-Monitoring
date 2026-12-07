@@ -53,16 +53,4 @@ bash CauTruc/taobucket.sh us-east-1
 bash CauTruc/taosg.sh us-east-1
 ```
 
-## Tiến độ
 
-- [x] Tuần 1: Thiết kế và triển khai hạ tầng AWS.
-- [ ] Triển khai ứng dụng và thu thập Metrics, Logs.
-- [ ] Cấu hình hệ thống cảnh báo nâng cao.
-- [ ] Kiểm thử tải và Multi-AZ.
-- [ ] Phân tích và tối ưu chi phí.
-
-## Tài liệu tham khảo
-
-- [AWS Documentation](https://docs.aws.amazon.com/)
-- [Amazon CloudWatch](https://docs.aws.amazon.com/cloudwatch/)
-- [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/)
