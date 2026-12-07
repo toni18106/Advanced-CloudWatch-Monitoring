@@ -3,6 +3,12 @@
 
 Advanced AWS CloudWatch Monitoring with Multi-AZ, Anomaly Detection, SNS Escalation and Cost Optimization.
 
+## Thành viên nhóm
+ Nguyễn Duy Khang 24110024 
+ Phạm Trung Kiên  24110030 
+
+
+
 ## 1. Giới thiệu đề tài
 
 Đề tài xây dựng hệ thống giám sát nâng cao cho ứng dụng Web trên nền tảng Amazon Web Services (AWS), sử dụng Amazon CloudWatch để thu thập, phân tích và giám sát các chỉ số hoạt động, nhật ký hệ thống và lỗi ứng dụng.
