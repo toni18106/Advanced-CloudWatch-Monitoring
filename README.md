@@ -5,7 +5,8 @@ Hệ thống giám sát nâng cao trên AWS sử dụng CloudWatch, Multi-AZ, An
 
 ## Thành viên nhóm
 
-| Nguyễn Duy Khang | 24110024 |
+| Nguyễn Duy Khang | 24110024 | 
+
 | Phạm Trung Kiên | 24110030 |
 
 ## Mục tiêu
