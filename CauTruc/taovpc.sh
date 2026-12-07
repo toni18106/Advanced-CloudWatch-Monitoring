@@ -1,20 +1,45 @@
-
 #!/bin/bash
-set -euo pipefail
+set -Eeuo pipefail
+
+trap 'echo "ERROR: Script failed at line $LINENO" >&2' ERR
+
+export AWS_PAGER=""
 
 # AI-assisted initial version
 # Project: Advanced CloudWatch Monitoring
 # Purpose: Create Multi-AZ VPC infrastructure
 
-REGION="us-east-1"
+REGION="${1:-us-east-1}"
+
+if [[ "$REGION" != "us-east-1" && "$REGION" != "us-west-2" ]]; then
+    echo "Error: Region is not permitted."
+    exit 1
+fi
 PROJECT="Advanced-CloudWatch-Monitoring"
 OWNER="NguyenDuyKhang"
 
 VPC_NAME="acw-vpc"
 VPC_CIDR="10.0.0.0/16"
 
-AZ_A="us-east-1a"
-AZ_B="us-east-1b"
+AZ_A="${REGION}a"
+AZ_B="${REGION}b"
+
+echo "Checking Availability Zones..."
+
+for AZ in "$AZ_A" "$AZ_B"; do
+    STATE=$(aws ec2 describe-availability-zones \
+        --region "$REGION" \
+        --zone-names "$AZ" \
+        --query "AvailabilityZones[0].State" \
+        --output text)
+
+    if [ "$STATE" != "available" ]; then
+        echo "Error: Availability Zone $AZ is unavailable."
+        exit 1
+    fi
+
+    echo "$AZ: available"
+done
 
 # 0. Check existing VPC
 
@@ -25,7 +50,11 @@ EXISTING_VPC=$(aws ec2 describe-vpcs \
     --output text)
 
 if [ "$EXISTING_VPC" != "None" ]; then
-    echo "VPC already exists: $EXISTING_VPC"
+    echo "WARNING: VPC already exists."
+    echo "VPC ID: $EXISTING_VPC"
+    echo "Region: $REGION"
+    echo "Deployment stopped to avoid duplicate resources."
+    echo "Please verify existing infrastructure."
     exit 1
 fi
 
