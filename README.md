@@ -53,4 +53,12 @@ bash CauTruc/taobucket.sh us-east-1
 bash CauTruc/taosg.sh us-east-1
 ```
 
+## Báo cáo tiến độ theo tuần
+
+### Tuần 1: Thiết kế và triển khai cơ sở hạ tầng AWS
+
+- [Phân công công việc tuần 1](docs/phancongtuan1.md)
+- [Báo cáo tuần 1](docs/BaoCaoTuan1.docx)
+- [Hình ảnh minh chứng tuần 1](MinhChung/week1/)
+
 
