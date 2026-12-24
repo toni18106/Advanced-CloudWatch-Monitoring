@@ -12,6 +12,21 @@
         "view": "timeSeries",
         "period": 300,
         "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "CPU Alarm Threshold (80%)",
+              "value": 80,
+              "color": "#d62728"
+            }
+          ]
+        },
         "metrics": [
           ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0910438af8f71f8af", {"label": "AZ1"}],
           ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0c7466aad81751ead", {"label": "AZ2"}]
@@ -30,6 +45,21 @@
         "view": "timeSeries",
         "period": 60,
         "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "Memory Alarm Threshold (80%)",
+              "value": 80,
+              "color": "#d62728"
+            }
+          ]
+        },
         "metrics": [
           ["ACW/Monitoring", "mem_used_percent", "InstanceId", "i-0910438af8f71f8af", "AvailabilityZone", "us-east-1a", {"label": "AZ1"}],
           ["ACW/Monitoring", "mem_used_percent", "InstanceId", "i-0c7466aad81751ead", "AvailabilityZone", "us-east-1b", {"label": "AZ2"}]
@@ -48,6 +78,21 @@
         "view": "timeSeries",
         "period": 60,
         "stat": "Average",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "Disk Alarm Threshold (80%)",
+              "value": 80,
+              "color": "#d62728"
+            }
+          ]
+        },
         "metrics": [
           ["ACW/Monitoring", "disk_used_percent", "path", "/", "InstanceId", "i-0910438af8f71f8af", "AvailabilityZone", "us-east-1a", "fstype", "xfs", {"label": "AZ1"}],
           ["ACW/Monitoring", "disk_used_percent", "path", "/", "InstanceId", "i-0c7466aad81751ead", "AvailabilityZone", "us-east-1b", "fstype", "xfs", {"label": "AZ2"}]
@@ -66,6 +111,20 @@
         "view": "timeSeries",
         "period": 60,
         "stat": "Sum",
+        "yAxis": {
+          "left": {
+            "min": 0
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "5xx Threshold (5 errors/min)",
+              "value": 5,
+              "color": "#d62728"
+            }
+          ]
+        },
         "metrics": [
           ["ACW/Monitoring", "HTTP5xxCount-AZ1", {"label": "AZ1"}],
           ["ACW/Monitoring", "HTTP5xxCount-AZ2", {"label": "AZ2"}]
