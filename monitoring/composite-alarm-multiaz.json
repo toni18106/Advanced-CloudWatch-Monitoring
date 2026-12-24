@@ -1,0 +1,8 @@
+{
+  "AlarmName": "ACW-5xx-Composite-MultiAZ",
+  "AlarmRule": "ALARM(\"ACW-5xx-Sustained-AZ1\") OR ALARM(\"ACW-5xx-Sustained-AZ2\")",
+  "ActionsEnabled": true,
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:502042077108:ACW-Alert-Topic"
+  ]
+}
