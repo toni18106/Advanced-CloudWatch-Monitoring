@@ -1,0 +1,76 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "CPU Utilization - Multi-AZ",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "period": 300,
+        "stat": "Average",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0910438af8f71f8af", {"label": "AZ1"}],
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-0c7466aad81751ead", {"label": "AZ2"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Memory Usage - Multi-AZ",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "period": 60,
+        "stat": "Average",
+        "metrics": [
+          ["ACW/Monitoring", "mem_used_percent", "InstanceId", "i-0910438af8f71f8af", "AvailabilityZone", "us-east-1a", {"label": "AZ1"}],
+          ["ACW/Monitoring", "mem_used_percent", "InstanceId", "i-0c7466aad81751ead", "AvailabilityZone", "us-east-1b", {"label": "AZ2"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Disk Usage - Multi-AZ",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "period": 60,
+        "stat": "Average",
+        "metrics": [
+          ["ACW/Monitoring", "disk_used_percent", "path", "/", "InstanceId", "i-0910438af8f71f8af", "AvailabilityZone", "us-east-1a", "fstype", "xfs", {"label": "AZ1"}],
+          ["ACW/Monitoring", "disk_used_percent", "path", "/", "InstanceId", "i-0c7466aad81751ead", "AvailabilityZone", "us-east-1b", "fstype", "xfs", {"label": "AZ2"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "HTTP 5xx Errors - Multi-AZ",
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "period": 60,
+        "stat": "Sum",
+        "metrics": [
+          ["ACW/Monitoring", "HTTP5xxCount-AZ1", {"label": "AZ1"}],
+          ["ACW/Monitoring", "HTTP5xxCount-AZ2", {"label": "AZ2"}]
+        ]
+      }
+    }
+  ]
+}
