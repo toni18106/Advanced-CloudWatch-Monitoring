@@ -1,0 +1,15 @@
+{
+  "commands": [
+    "echo '===== WEEK 4 CPU LOAD TEST ====='",
+    "echo \"START UTC: $(date -u)\"",
+    "echo \"NUMBER OF vCPU: $(nproc)\"",
+    "echo 'TARGET: 100% CPU for 900 seconds'",
+    "rc=0",
+    "timeout --kill-after=5s 900s bash -c 'yes > /dev/null & yes > /dev/null & wait' || rc=$?",
+    "echo \"END UTC: $(date -u)\"",
+    "if [ \"$rc\" -eq 124 ]; then echo 'LOAD TEST FINISHED'; else exit \"$rc\"; fi"
+  ],
+  "executionTimeout": [
+    "1200"
+  ]
+}
