@@ -1,0 +1,5 @@
+fields @timestamp, @message, @log
+| parse @message /"[^"]*"\s+(?<status>[0-9]{3})\s/
+| filter ispresent(status)
+| stats count(*) as totalRequests by @log, status
+| sort totalRequests desc
